@@ -373,6 +373,8 @@ class List(collections.abc.MutableSequence):
     def insert(self, i, value):
         if i != 0:
             raise NotImplementedError()
+        if not self._indexes:
+            return self.append(value)
         self._trigger_observers(i, value, None)
         key = self._indexes[0] - 1
         self._indexes.insert(0, key)

@@ -36,6 +36,15 @@ class TestDictMethods(unittest.TestCase):
         self.list[3] = "value"
         assert list(self.list) == [1, True, None, "value", 5]
 
+    def test_insert_into_empty_list(self):
+        changes = []
+        self.list.observe(lambda *args: changes.append(args))
+        self.list.insert(0, "first")
+        self.assertEqual(changes, [(0, "first", None)])
+        self.list.close()
+        self.list = pysos.List("temp/list-interface.sos")
+        self.assertEqual(list(self.list), ["first"])
+
     def test_inserting_to_the_beginning(self):
         self.list.extend([2, 3])
         self.list.insert(0, 1)
