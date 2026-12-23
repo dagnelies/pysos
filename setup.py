@@ -4,7 +4,7 @@ import pathlib
 
 setup(
     name='pysos',
-    version='1.3.0',
+    version='1.3.1',
     py_modules=['pysos'],
     scripts=['pysos.py'],
     description='Simple Object Storage - Persistent dicts and lists for python.',
